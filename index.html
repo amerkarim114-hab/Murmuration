@@ -109,8 +109,8 @@
     <button class="preset" data-preset="storm" aria-pressed="false" data-i18n="pStorm">Storm</button>
     <button class="preset" data-preset="stream" aria-pressed="false" data-i18n="pStream">Stream</button>
   </div>
-  <label class="field"><span data-i18n="count">Birds</span><output id="outCount">700</output>
-    <input id="rngCount" type="range" min="80" max="1800" step="20" value="700" />
+  <label class="field"><span data-i18n="count">Birds</span><output id="outCount">900</output>
+    <input id="rngCount" type="range" min="80" max="1800" step="20" value="900" />
   </label>
   <label class="field"><span data-i18n="sep">Separation</span><output id="outSep">1.40</output>
     <input id="rngSep" type="range" min="0" max="4" step="0.05" value="1.4" />
@@ -405,7 +405,7 @@ const SIM = (() => {
 /* ---------------- state ---------------- */
 const R = 14;
 const state = {
-  n: 700, sep: 1.4, ali: 1.0, coh: 1.4, vision: 3.2, speed: 9,
+  n: 900, sep: 1.4, ali: 1.0, coh: 1.4, vision: 3.2, speed: 9,
   paused: false, bounds: false, trails: false, hawkOn: true
 };
 let sim = SIM.create(state.n, R, 20261128);
@@ -506,6 +506,7 @@ function buildBirds(n){
 buildBirds(state.n);
 
 /* trails: a fixed ribbon of past positions for a sample of the flock */
+const BIRD_SCALE = 0.42;
 const TRAIL_N = 90, TRAIL_LEN = 34;
 let trails = null, trailPositions = null, trailHead = 0, trailCount = 0;
 function buildTrails(){
@@ -682,7 +683,7 @@ function placeBirds(){
     dummy.quaternion.copy(tmpQ);
     // wing beat: the span opens and closes a little, out of phase per bird
     const flap = 0.62 + 0.38*Math.abs(Math.sin(clockT*7 + i*1.7));
-    dummy.scale.set(flap, 1, 1);
+    dummy.scale.set(flap*BIRD_SCALE, BIRD_SCALE, BIRD_SCALE);
     dummy.updateMatrix();
     birds.setMatrixAt(i, dummy.matrix);
   }
